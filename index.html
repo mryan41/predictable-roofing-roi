@@ -30,12 +30,12 @@
     background: var(--navy);
     color: var(--white);
     min-height: 100vh;
-    line-height: 1.5;
+    line-height: 1.6;
   }
   .header {
     background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
     border-bottom: 2px solid var(--accent);
-    padding: 28px 20px;
+    padding: 32px 20px;
     text-align: center;
   }
   .header h1 {
@@ -62,29 +62,41 @@
     border-radius: 12px;
     padding: 28px 24px;
     margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
   }
-  .section-title {
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 4px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  .section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
   }
-  .section-title .badge {
-    background: var(--accent);
-    color: var(--white);
+  .section.s1::before { background: var(--gray-500); }
+  .section.s2::before { background: linear-gradient(90deg, var(--accent), var(--green)); }
+  .section.s3::before { background: linear-gradient(90deg, var(--green), var(--gold)); }
+  .section-step {
+    display: inline-block;
     font-size: 11px;
     font-weight: 700;
-    padding: 2px 10px;
+    padding: 3px 12px;
     border-radius: 20px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .s1 .section-step { background: var(--gray-700); color: var(--gray-300); }
+  .s2 .section-step { background: rgba(59,130,246,0.2); color: var(--accent-light); }
+  .s3 .section-step { background: rgba(34,197,94,0.15); color: var(--green); }
+  .section-title {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 4px;
   }
   .section-subtitle {
     color: var(--gray-400);
     font-size: 13px;
     margin-bottom: 22px;
+    max-width: 600px;
   }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
@@ -95,12 +107,12 @@
   @media (max-width: 600px) {
     .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
     .section { padding: 20px 16px; }
-    .results-grid { grid-template-columns: 1fr !important; }
+    .results-grid { grid-template-columns: 1fr 1fr !important; }
   }
   .field { margin-bottom: 0; }
   .field label {
     display: block;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
     color: var(--gray-400);
     text-transform: uppercase;
@@ -119,43 +131,9 @@
     outline: none;
     transition: border-color 0.2s;
   }
-  .field input:focus, .field select:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
-  }
-  .field .unit {
-    color: var(--gray-500);
-    font-size: 11px;
-    margin-top: 3px;
-  }
-  .platform-pricing {
-    background: rgba(59,130,246,0.08);
-    border: 1px solid rgba(59,130,246,0.2);
-    border-radius: 10px;
-    padding: 18px 20px;
-    margin: 20px 0;
-  }
-  .platform-pricing h3 {
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--accent-light);
-    margin-bottom: 10px;
-  }
-  .pricing-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 6px 0;
-    font-size: 14px;
-  }
-  .pricing-row .label { color: var(--gray-300); }
-  .pricing-row .value { font-weight: 700; color: var(--white); }
-  .divider {
-    border: none;
-    border-top: 1px solid rgba(255,255,255,0.06);
-    margin: 22px 0;
-  }
+  .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+  .field .unit { color: var(--gray-500); font-size: 11px; margin-top: 3px; }
+  .divider { border: none; border-top: 1px solid rgba(255,255,255,0.06); margin: 22px 0; }
   .results-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -177,26 +155,36 @@
     color: var(--gray-400);
     margin-bottom: 6px;
   }
-  .result-card .rc-value {
-    font-size: 24px;
-    font-weight: 800;
-    color: var(--white);
-  }
-  .result-card .rc-sub {
-    font-size: 11px;
-    color: var(--gray-500);
-    margin-top: 4px;
-  }
-  .result-card.highlight {
-    border-color: var(--accent);
-    background: linear-gradient(135deg, rgba(59,130,246,0.1) 0%, var(--navy) 100%);
-  }
+  .result-card .rc-value { font-size: 24px; font-weight: 800; color: var(--white); }
+  .result-card .rc-sub { font-size: 11px; color: var(--gray-500); margin-top: 4px; }
+  .result-card.highlight { border-color: var(--accent); background: linear-gradient(135deg, rgba(59,130,246,0.1) 0%, var(--navy) 100%); }
   .result-card.green { border-color: var(--green); }
   .result-card.green .rc-value { color: var(--green); }
   .result-card.red { border-color: var(--red); }
   .result-card.red .rc-value { color: var(--red); }
   .result-card.gold { border-color: var(--gold); }
   .result-card.gold .rc-value { color: var(--gold); }
+  .platform-pricing {
+    background: rgba(59,130,246,0.08);
+    border: 1px solid rgba(59,130,246,0.2);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin: 20px 0;
+  }
+  .platform-pricing h3 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--accent-light); margin-bottom: 10px;
+  }
+  .pricing-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-size: 14px; }
+  .pricing-row .label { color: var(--gray-300); }
+  .pricing-row .value { font-weight: 700; color: var(--white); }
+  .comparison-arrow {
+    text-align: center;
+    padding: 10px 0;
+    font-size: 28px;
+    color: var(--accent);
+    opacity: 0.5;
+  }
   .breakeven-indicator {
     background: var(--navy);
     border-radius: 10px;
@@ -208,163 +196,172 @@
     gap: 16px;
   }
   .be-bar-wrap {
-    flex: 1;
-    height: 28px;
+    flex: 1; height: 28px;
     background: rgba(255,255,255,0.06);
     border-radius: 14px;
-    position: relative;
-    overflow: hidden;
+    position: relative; overflow: hidden;
   }
   .be-bar-fill {
-    height: 100%;
-    border-radius: 14px;
+    height: 100%; border-radius: 14px;
     transition: width 0.4s ease, background 0.4s ease;
-    position: relative;
   }
   .be-bar-fill.over { background: linear-gradient(90deg, var(--green-dark), var(--green)); }
   .be-bar-fill.under { background: linear-gradient(90deg, var(--red), #f87171); }
   .be-marker {
-    position: absolute;
-    top: -6px;
-    bottom: -6px;
-    width: 3px;
-    background: var(--gold);
-    border-radius: 2px;
-    z-index: 2;
+    position: absolute; top: -6px; bottom: -6px;
+    width: 3px; background: var(--gold); border-radius: 2px; z-index: 2;
   }
-  .be-label {
-    min-width: 200px;
-    text-align: right;
-    font-size: 13px;
-    line-height: 1.6;
-  }
+  .be-label { min-width: 200px; text-align: right; font-size: 13px; line-height: 1.6; }
   .be-label .num { font-weight: 800; font-size: 18px; }
   .be-label .vs { color: var(--gray-400); }
   .toggle-group {
-    display: inline-flex;
-    background: var(--navy);
-    border-radius: 8px;
-    border: 1px solid rgba(59,130,246,0.25);
-    overflow: hidden;
-    margin-bottom: 16px;
+    display: inline-flex; background: var(--navy); border-radius: 8px;
+    border: 1px solid rgba(59,130,246,0.25); overflow: hidden; margin-bottom: 16px;
   }
   .toggle-btn {
-    padding: 8px 18px;
-    font-size: 13px;
-    font-weight: 600;
-    border: none;
-    background: transparent;
-    color: var(--gray-400);
-    cursor: pointer;
-    transition: all 0.2s;
+    padding: 8px 18px; font-size: 13px; font-weight: 600;
+    border: none; background: transparent; color: var(--gray-400); cursor: pointer; transition: all 0.2s;
   }
-  .toggle-btn.active {
-    background: var(--accent);
-    color: var(--white);
-  }
-  table.projection-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-    margin-top: 16px;
-  }
+  .toggle-btn.active { background: var(--accent); color: var(--white); }
+  table.projection-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 16px; }
   table.projection-table thead th {
-    background: var(--navy);
-    color: var(--gray-400);
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    font-weight: 700;
-    padding: 10px 8px;
-    text-align: right;
-    border-bottom: 2px solid rgba(59,130,246,0.2);
-    position: sticky;
-    top: 0;
-    white-space: nowrap;
+    background: var(--navy); color: var(--gray-400); font-size: 10px; text-transform: uppercase;
+    letter-spacing: 0.5px; font-weight: 700; padding: 10px 8px; text-align: right;
+    border-bottom: 2px solid rgba(59,130,246,0.2); position: sticky; top: 0; white-space: nowrap;
   }
   table.projection-table thead th:first-child { text-align: center; }
   table.projection-table tbody td {
-    padding: 9px 8px;
-    text-align: right;
-    border-bottom: 1px solid rgba(255,255,255,0.04);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
+    padding: 9px 8px; text-align: right; border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-variant-numeric: tabular-nums; white-space: nowrap;
   }
-  table.projection-table tbody td:first-child {
-    text-align: center;
-    font-weight: 700;
-    color: var(--accent-light);
-  }
+  table.projection-table tbody td:first-child { text-align: center; font-weight: 700; color: var(--accent-light); }
   table.projection-table tbody tr:hover { background: rgba(59,130,246,0.05); }
   .cumulative-positive { color: var(--green); font-weight: 700; }
   .cumulative-negative { color: var(--red); font-weight: 700; }
   .chart-wrap {
-    background: var(--navy);
-    border-radius: 10px;
-    padding: 20px;
-    margin-top: 20px;
+    background: var(--navy); border-radius: 10px; padding: 20px; margin-top: 20px;
     border: 1px solid rgba(255,255,255,0.06);
-    position: relative;
   }
   .chart-wrap canvas { max-height: 400px; }
   .table-scroll { overflow-x: auto; }
-  .footer {
+  .impact-banner {
+    background: linear-gradient(135deg, rgba(34,197,94,0.1), rgba(59,130,246,0.1));
+    border: 1px solid rgba(34,197,94,0.3);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-top: 18px;
     text-align: center;
-    padding: 30px 20px;
-    color: var(--gray-500);
-    font-size: 12px;
   }
+  .impact-banner .big-number { font-size: 36px; font-weight: 800; color: var(--green); }
+  .impact-banner .label { font-size: 13px; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.4px; }
+  .footer { text-align: center; padding: 30px 20px; color: var(--gray-500); font-size: 12px; }
 </style>
 </head>
 <body>
 
 <div class="header">
   <h1>The <span>Predictable</span> Roofing Estimate System</h1>
-  <p>Dynamic ROI Calculator &amp; 12-Month Scale Projector for Roofing Contractors</p>
+  <p>See exactly how our system transforms your roofing business</p>
 </div>
 
 <div class="container">
 
-  <!-- SECTION 1 -->
-  <div class="section">
-    <div class="section-title">ROI &amp; Break-Even Calculator <span class="badge">Section 1</span></div>
-    <p class="section-subtitle">Enter your business metrics below. All outputs update instantly.</p>
+  <!-- ====== SECTION 1: YOUR BUSINESS TODAY ====== -->
+  <div class="section s1">
+    <div class="section-step">Step 1</div>
+    <div class="section-title">Your Business Today</div>
+    <p class="section-subtitle">Enter your current numbers below. This is your baseline -- where your business stands right now without our system.</p>
 
     <div class="grid-3">
       <div class="field">
         <label>Average Ticket Size</label>
-        <input type="text" id="ticketSize" value="12000" data-prefix="$">
+        <input type="text" id="ticketSize" value="12000">
         <div class="unit">Revenue per job</div>
       </div>
       <div class="field">
-        <label>Jobs Per Month</label>
+        <label>Jobs Per Month (Current)</label>
         <input type="text" id="jobsPerMonth" value="10">
-        <div class="unit">Current volume</div>
+        <div class="unit">Your current volume</div>
       </div>
       <div class="field">
         <label>Gross Margin After COGS</label>
-        <input type="text" id="grossMargin" value="40" data-suffix="%">
-        <div class="unit">Percentage</div>
+        <input type="text" id="grossMargin" value="40">
+        <div class="unit">Percentage (%)</div>
       </div>
       <div class="field">
         <label>Sales Commission %</label>
-        <input type="text" id="salesComm" value="8" data-suffix="%">
+        <input type="text" id="salesComm" value="8">
         <div class="unit">Paid per closed job</div>
       </div>
       <div class="field">
         <label>Closing Ratio %</label>
-        <input type="text" id="closingRatio" value="25" data-suffix="%">
-        <div class="unit">Lead &rarr; Booked Appointment</div>
+        <input type="text" id="closingRatio" value="25">
+        <div class="unit">Lead &#8594; Booked Appt</div>
       </div>
       <div class="field">
-        <label>Meta Ads CPL</label>
-        <input type="text" id="cpl" value="35" data-prefix="$">
-        <div class="unit">Industry avg for roofing</div>
+        <label>Appointment-to-Close Ratio</label>
+        <input type="text" id="apptCloseRatio" value="60">
+        <div class="unit">Booked Appt &#8594; Closed Job (%)</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div style="font-size:12px;color:var(--gray-400);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px;font-weight:700;">Your Current Baseline</div>
+    <div class="results-grid">
+      <div class="result-card">
+        <div class="rc-label">Gross Profit / Job</div>
+        <div class="rc-value" id="s1_gp">$4,800</div>
+        <div class="rc-sub">Ticket &times; Margin</div>
+      </div>
+      <div class="result-card">
+        <div class="rc-label">Sales Commission / Job</div>
+        <div class="rc-value" id="s1_sc">$960</div>
+        <div class="rc-sub">Ticket &times; Comm %</div>
+      </div>
+      <div class="result-card highlight">
+        <div class="rc-label">Net Profit / Job</div>
+        <div class="rc-value" id="s1_np">$3,840</div>
+        <div class="rc-sub">Gross Profit &minus; Commission</div>
+      </div>
+      <div class="result-card">
+        <div class="rc-label">Monthly Gross Revenue</div>
+        <div class="rc-value" id="s1_rev">$120,000</div>
+        <div class="rc-sub">Jobs &times; Ticket</div>
+      </div>
+      <div class="result-card gold">
+        <div class="rc-label">Monthly Net Profit</div>
+        <div class="rc-value" id="s1_monthlyNet">$38,400</div>
+        <div class="rc-sub">Jobs &times; Net Profit / Job</div>
+      </div>
+      <div class="result-card">
+        <div class="rc-label">Current Jobs / Mo</div>
+        <div class="rc-value" id="s1_jobs">10</div>
+        <div class="rc-sub">Your current volume</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SECTION 2: WITH OUR SYSTEM ====== -->
+  <div class="section s2">
+    <div class="section-step">Step 2</div>
+    <div class="section-title">With The Predictable Roofing System</div>
+    <p class="section-subtitle">Here's what changes when you add our lead generation and appointment booking platform to your business.</p>
+
+    <div class="grid-3" style="margin-bottom:16px;">
+      <div class="field">
+        <label>Meta Ads CPL (Cost Per Lead)</label>
+        <input type="text" id="cpl" value="35">
+        <div class="unit">Industry avg for roofing ($)</div>
       </div>
       <div class="field">
-        <label>Cost Per Booked Appt (Ads)</label>
-        <input type="text" id="costPerApptAds" value="120" data-prefix="$">
-        <div class="unit">Industry avg for roofing</div>
+        <label>Your Cost Per Booked Appt (Ads)</label>
+        <input type="text" id="costPerApptAds" value="120">
+        <div class="unit">Industry avg for roofing ($)</div>
+      </div>
+      <div class="field">
+        <label>Monthly Ad Budget</label>
+        <input type="text" id="startBudget" value="1500">
+        <div class="unit">What you spend on ads ($)</div>
       </div>
     </div>
 
@@ -381,52 +378,37 @@
     </div>
 
     <hr class="divider">
-
-    <div class="results-grid" id="resultsGrid">
+    <div style="font-size:12px;color:var(--gray-400);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px;font-weight:700;">What The System Delivers</div>
+    <div class="results-grid">
       <div class="result-card">
-        <div class="rc-label">Gross Profit / Job</div>
-        <div class="rc-value" id="gpJob">$4,800</div>
-        <div class="rc-sub">Ticket &times; Margin</div>
+        <div class="rc-label">Leads Generated / Mo</div>
+        <div class="rc-value" id="s2_leads">42.9</div>
+        <div class="rc-sub">Ad Budget &divide; CPL</div>
       </div>
       <div class="result-card">
-        <div class="rc-label">Sales Commission / Job</div>
-        <div class="rc-value" id="scJob">$960</div>
-        <div class="rc-sub">Ticket &times; Comm %</div>
+        <div class="rc-label">Appointments Booked / Mo</div>
+        <div class="rc-value" id="s2_appts">10.7</div>
+        <div class="rc-sub">Leads &times; Closing Ratio</div>
       </div>
-      <div class="result-card highlight">
-        <div class="rc-label">Net Profit / Job</div>
-        <div class="rc-value" id="npJob">$3,840</div>
-        <div class="rc-sub">Gross Profit &minus; Commission</div>
+      <div class="result-card green">
+        <div class="rc-label">Additional Jobs Closed / Mo</div>
+        <div class="rc-value" id="s2_newJobs">6.4</div>
+        <div class="rc-sub">Appts &times; Close Ratio</div>
       </div>
       <div class="result-card">
         <div class="rc-label">Total Cost / Appointment</div>
-        <div class="rc-value" id="totalCostAppt">$270</div>
-        <div class="rc-sub">Platform $150 + Ad Cost</div>
+        <div class="rc-value" id="s2_costAppt">$270</div>
+        <div class="rc-sub">Platform $150 + Ad cost</div>
       </div>
       <div class="result-card gold">
-        <div class="rc-label">Monthly Platform Cost</div>
-        <div class="rc-value" id="monthlyPlatCost">$1,997</div>
-        <div class="rc-sub">$497 + $150 &times; appts</div>
+        <div class="rc-label">Total Monthly Platform Cost</div>
+        <div class="rc-value" id="s2_platCost">$2,104</div>
+        <div class="rc-sub">$497 + $150/appt + Ad Spend</div>
       </div>
       <div class="result-card">
         <div class="rc-label">Jobs to Break Even</div>
-        <div class="rc-value" id="beJobs">0.52</div>
-        <div class="rc-sub">Platform Cost &divide; Net Profit</div>
-      </div>
-      <div class="result-card green" id="roiCard">
-        <div class="rc-label">Net ROI / Month</div>
-        <div class="rc-value" id="netROI">$36,403</div>
-        <div class="rc-sub">Revenue &minus; Platform Cost</div>
-      </div>
-      <div class="result-card green" id="roiPctCard">
-        <div class="rc-label">ROI %</div>
-        <div class="rc-value" id="roiPct">1,823%</div>
-        <div class="rc-sub">Net ROI &divide; Platform Cost</div>
-      </div>
-      <div class="result-card">
-        <div class="rc-label">Current Jobs / Mo</div>
-        <div class="rc-value" id="curJobs">10</div>
-        <div class="rc-sub">Your current volume</div>
+        <div class="rc-value" id="s2_beJobs">0.5</div>
+        <div class="rc-sub">Total Cost &divide; Net Profit/Job</div>
       </div>
     </div>
 
@@ -438,28 +420,56 @@
           <div class="be-marker" id="beMarker" style="left:5%"></div>
         </div>
       </div>
-      <div class="be-label" id="beLabel">
-        <span class="num" style="color:var(--green)">10 jobs</span> <span class="vs">vs</span> <span class="num" style="color:var(--gold)">0.52 needed</span><br>
-        <span style="color:var(--green);font-weight:600;">&#10003; Past break-even!</span>
+      <div class="be-label" id="beLabel"></div>
+    </div>
+
+    <div class="impact-banner" id="impactBanner">
+      <div class="label">Net New Revenue Added by the System</div>
+      <div class="big-number" id="s2_addedRev">+$77,143</div>
+      <div class="label" style="margin-top:8px;">Additional Net Profit After All Costs</div>
+      <div class="big-number" id="s2_addedProfit" style="font-size:28px;">+$22,490</div>
+    </div>
+
+    <hr class="divider">
+    <div style="font-size:12px;color:var(--gray-400);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px;font-weight:700;">Your Business: Before vs. After</div>
+    <div class="grid-2">
+      <div class="result-card" style="border-color:var(--gray-700);">
+        <div class="rc-label">Monthly Net Profit (Before)</div>
+        <div class="rc-value" id="s2_before" style="color:var(--gray-300);">$38,400</div>
+        <div class="rc-sub">Without our system</div>
+      </div>
+      <div class="result-card green">
+        <div class="rc-label">Monthly Net Profit (After)</div>
+        <div class="rc-value" id="s2_after">$60,890</div>
+        <div class="rc-sub">With our system</div>
+      </div>
+    </div>
+    <div class="results-grid" style="margin-top:14px;">
+      <div class="result-card green">
+        <div class="rc-label">ROI on Platform Investment</div>
+        <div class="rc-value" id="s2_roiPct">1,069%</div>
+        <div class="rc-sub">Net Added Profit &divide; Total Cost</div>
+      </div>
+      <div class="result-card">
+        <div class="rc-label">Total Jobs / Mo (With System)</div>
+        <div class="rc-value" id="s2_totalJobs">16.4</div>
+        <div class="rc-sub">Current + New from System</div>
+      </div>
+      <div class="result-card">
+        <div class="rc-label">Total Monthly Revenue</div>
+        <div class="rc-value" id="s2_totalRev">$197,143</div>
+        <div class="rc-sub">All jobs combined</div>
       </div>
     </div>
   </div>
 
-  <!-- SECTION 2 -->
-  <div class="section">
-    <div class="section-title">12-Month Scale Projector <span class="badge">Section 2</span></div>
-    <p class="section-subtitle">Model your growth trajectory with compounding ad reinvestment.</p>
+  <!-- ====== SECTION 3: 12-MONTH GROWTH ====== -->
+  <div class="section s3">
+    <div class="section-step">Step 3</div>
+    <div class="section-title">Your 12-Month Growth Plan</div>
+    <p class="section-subtitle">See how reinvesting a portion of your new profits back into ads compounds your growth over the next year.</p>
 
     <div class="grid-3" style="margin-bottom:16px;">
-      <div class="field">
-        <label>Starting Monthly Ad Budget</label>
-        <input type="text" id="startBudget" value="1500" data-prefix="$">
-      </div>
-      <div class="field">
-        <label>Appointment-to-Close Ratio</label>
-        <input type="text" id="apptCloseRatio" value="60" data-suffix="%">
-        <div class="unit">Booked appt &rarr; Closed job</div>
-      </div>
       <div class="field">
         <label>Reinvestment Mode</label>
         <div class="toggle-group" style="margin-top:4px;">
@@ -467,17 +477,15 @@
           <button class="toggle-btn" id="togFlat" onclick="setReinvestMode('flat')">Flat $</button>
         </div>
       </div>
-    </div>
-    <div class="grid-3" style="margin-bottom:0;">
       <div class="field" id="reinvestPctField">
         <label>Reinvestment Rate</label>
-        <input type="text" id="reinvestPct" value="15" data-suffix="%">
-        <div class="unit">% of net revenue reinvested</div>
+        <input type="text" id="reinvestPct" value="15">
+        <div class="unit">% of net profit reinvested into ads</div>
       </div>
       <div class="field" id="reinvestFlatField" style="display:none;">
         <label>Reinvestment Amount</label>
-        <input type="text" id="reinvestFlat" value="500" data-prefix="$">
-        <div class="unit">Fixed $ added each month</div>
+        <input type="text" id="reinvestFlat" value="500">
+        <div class="unit">Fixed $ added to ad budget each month</div>
       </div>
     </div>
 
@@ -493,9 +501,9 @@
             <th>Ad Spend</th>
             <th>Leads</th>
             <th>Appts</th>
-            <th>Jobs</th>
-            <th>Gross Rev</th>
-            <th>Net Profit</th>
+            <th>New Jobs</th>
+            <th>Added Rev</th>
+            <th>Added Profit</th>
             <th>Platform Cost</th>
             <th>Net to Co.</th>
             <th>Cumul. Net</th>
@@ -503,6 +511,13 @@
         </thead>
         <tbody id="projBody"></tbody>
       </table>
+    </div>
+
+    <div class="impact-banner" style="margin-top:20px;">
+      <div class="label">Total Additional Revenue Over 12 Months</div>
+      <div class="big-number" id="s3_totalRev">$0</div>
+      <div class="label" style="margin-top:10px;">Total Additional Net Profit (After All Costs)</div>
+      <div class="big-number" id="s3_totalProfit" style="font-size:28px;">$0</div>
     </div>
   </div>
 
@@ -513,7 +528,6 @@
 </div>
 
 <script>
-// --- Utility ---
 function $(id) { return document.getElementById(id); }
 function num(id) { return parseFloat($(id).value.replace(/[^0-9.\-]/g,'')) || 0; }
 function fmt(n) {
@@ -535,7 +549,6 @@ function setReinvestMode(m) {
   recalc();
 }
 
-// --- Chart setup ---
 let projChart;
 function initChart() {
   const ctx = $('projChart').getContext('2d');
@@ -544,223 +557,158 @@ function initChart() {
     data: {
       labels: Array.from({length:12},(_,i)=>'Mo '+(i+1)),
       datasets: [
-        {
-          label: 'Net to Company',
-          data: [],
-          backgroundColor: 'rgba(34,197,94,0.7)',
-          borderColor: '#22c55e',
-          borderWidth: 1,
-          borderRadius: 4,
-          order: 2,
-          yAxisID: 'y',
-        },
-        {
-          label: 'Platform Cost',
-          data: [],
-          backgroundColor: 'rgba(245,158,11,0.5)',
-          borderColor: '#f59e0b',
-          borderWidth: 1,
-          borderRadius: 4,
-          order: 3,
-          yAxisID: 'y',
-        },
-        {
-          label: 'Cumulative Net Profit',
-          data: [],
-          type: 'line',
-          borderColor: '#60a5fa',
-          backgroundColor: 'rgba(96,165,250,0.1)',
-          borderWidth: 3,
-          pointRadius: 4,
-          pointBackgroundColor: '#60a5fa',
-          tension: 0.3,
-          fill: true,
-          order: 1,
-          yAxisID: 'y',
-        },
-        {
-          label: 'Break-Even Line',
-          data: Array(12).fill(0),
-          type: 'line',
-          borderColor: '#ef4444',
-          borderWidth: 2,
-          borderDash: [8,4],
-          pointRadius: 0,
-          fill: false,
-          order: 0,
-          yAxisID: 'y',
-        }
+        { label: 'Net to Company', data: [], backgroundColor: 'rgba(34,197,94,0.7)', borderColor: '#22c55e', borderWidth: 1, borderRadius: 4, order: 2, yAxisID: 'y' },
+        { label: 'Platform Cost', data: [], backgroundColor: 'rgba(245,158,11,0.5)', borderColor: '#f59e0b', borderWidth: 1, borderRadius: 4, order: 3, yAxisID: 'y' },
+        { label: 'Cumulative Net Profit', data: [], type: 'line', borderColor: '#60a5fa', backgroundColor: 'rgba(96,165,250,0.1)', borderWidth: 3, pointRadius: 4, pointBackgroundColor: '#60a5fa', tension: 0.3, fill: true, order: 1, yAxisID: 'y' },
+        { label: 'Break-Even Line', data: Array(12).fill(0), type: 'line', borderColor: '#ef4444', borderWidth: 2, borderDash: [8,4], pointRadius: 0, fill: false, order: 0, yAxisID: 'y' }
       ]
     },
     options: {
-      responsive: true,
-      maintainAspectRatio: true,
+      responsive: true, maintainAspectRatio: true,
       interaction: { mode: 'index', intersect: false },
       plugins: {
-        legend: {
-          labels: { color: '#94a3b8', font: {size:11}, usePointStyle: true, padding: 16 },
-        },
+        legend: { labels: { color: '#94a3b8', font: {size:11}, usePointStyle: true, padding: 16 } },
         tooltip: {
-          backgroundColor: '#0b1a33',
-          titleColor: '#fff',
-          bodyColor: '#cbd5e1',
-          borderColor: 'rgba(59,130,246,0.3)',
-          borderWidth: 1,
-          callbacks: {
-            label: function(ctx) {
-              return ctx.dataset.label + ': ' + fmt(ctx.raw);
-            }
-          }
+          backgroundColor: '#0b1a33', titleColor: '#fff', bodyColor: '#cbd5e1',
+          borderColor: 'rgba(59,130,246,0.3)', borderWidth: 1,
+          callbacks: { label: function(ctx) { return ctx.dataset.label + ': ' + fmt(ctx.raw); } }
         }
       },
       scales: {
         x: { ticks: {color:'#64748b', font:{size:11}}, grid: {color:'rgba(255,255,255,0.04)'} },
-        y: {
-          ticks: {
-            color: '#64748b', font:{size:11},
-            callback: function(v) {
-              if (Math.abs(v)>=1e6) return '$'+(v/1e6).toFixed(1)+'M';
-              if (Math.abs(v)>=1e3) return '$'+(v/1e3).toFixed(0)+'K';
-              return '$'+v;
-            }
-          },
-          grid: {color:'rgba(255,255,255,0.04)'}
-        }
+        y: { ticks: { color: '#64748b', font:{size:11}, callback: function(v) { if(Math.abs(v)>=1e6) return '$'+(v/1e6).toFixed(1)+'M'; if(Math.abs(v)>=1e3) return '$'+(v/1e3).toFixed(0)+'K'; return '$'+v; } }, grid: {color:'rgba(255,255,255,0.04)'} }
       }
     }
   });
 }
 
-// --- Main calc ---
 function recalc() {
   const ticket = num('ticketSize');
   const jobs = num('jobsPerMonth');
   const margin = num('grossMargin') / 100;
   const comm = num('salesComm') / 100;
   const closeRatio = num('closingRatio') / 100;
+  const apptClose = num('apptCloseRatio') / 100 || 0.6;
   const cpl = num('cpl');
   const costApptAds = num('costPerApptAds');
+  const adBudget = num('startBudget');
 
-  // Section 1
+  // === SECTION 1: Current baseline ===
   const gp = ticket * margin;
   const sc = ticket * comm;
   const np = gp - sc;
+  const curRev = jobs * ticket;
+  const curNetProfit = jobs * np;
+
+  $('s1_gp').textContent = fmt(gp);
+  $('s1_sc').textContent = fmt(sc);
+  $('s1_np').textContent = fmt(np);
+  $('s1_rev').textContent = fmt(curRev);
+  $('s1_monthlyNet').textContent = fmt(curNetProfit);
+  $('s1_jobs').textContent = fmtN(jobs);
+
+  // === SECTION 2: With the system ===
+  const leads = cpl > 0 ? adBudget / cpl : 0;
+  const appts = leads * closeRatio;
+  const newJobs = appts * apptClose;
   const totalCostAppt = 150 + costApptAds;
+  const platCost = 497 + 150 * appts;
+  const totalSystemCost = platCost + adBudget;
+  const beJobs = np > 0 ? totalSystemCost / np : Infinity;
+  const addedRev = newJobs * ticket;
+  const addedGrossProfit = newJobs * np;
+  const addedNetProfit = addedGrossProfit - totalSystemCost;
+  const afterNet = curNetProfit + addedNetProfit;
+  const totalJobs = jobs + newJobs;
+  const totalRev = curRev + addedRev;
+  const roiPct = totalSystemCost > 0 ? (addedNetProfit / totalSystemCost) * 100 : 0;
 
-  // Estimate appointments booked = jobs / close-to-appointment? 
-  // Actually: jobs already represent closed jobs. To figure appointments:
-  // The user enters "Jobs Per Month" and "Closing Ratio" which is lead->appt.
-  // We also have "Appointment-to-Close Ratio" in section 2.
-  // For section 1, let's assume "Jobs Per Month" = 10 is actual closed jobs.
-  // Appointments needed = jobs (section 1 just uses jobs to calc ROI directly)
-  // For monthly platform cost, we need # appointments booked.
-  // appts booked = jobs / apptCloseRatio (from section 2, default 60%)
-  const apptClose = num('apptCloseRatio') / 100 || 0.6;
-  const apptsBooked = jobs / apptClose;
-  const monthlyPlat = 497 + 150 * apptsBooked;
-  const beJobs = np > 0 ? monthlyPlat / np : Infinity;
-  const netROI = (jobs * np) - monthlyPlat;
-  const roiPct = monthlyPlat > 0 ? (netROI / monthlyPlat) * 100 : 0;
-
-  $('gpJob').textContent = fmt(gp);
-  $('scJob').textContent = fmt(sc);
-  $('npJob').textContent = fmt(np);
-  $('totalCostAppt').textContent = fmt(totalCostAppt);
-  $('monthlyPlatCost').textContent = fmt(monthlyPlat);
-  $('beJobs').textContent = beJobs === Infinity ? 'N/A' : fmtN(beJobs);
-  $('netROI').textContent = fmt(netROI);
-  $('roiPct').textContent = fmtPct(roiPct);
-  $('curJobs').textContent = fmtN(jobs);
-
-  // Color ROI cards
-  const roiCard = $('roiCard');
-  const roiPctCard = $('roiPctCard');
-  roiCard.className = 'result-card ' + (netROI >= 0 ? 'green' : 'red');
-  roiPctCard.className = 'result-card ' + (roiPct >= 0 ? 'green' : 'red');
+  $('s2_leads').textContent = fmtN(leads);
+  $('s2_appts').textContent = fmtN(appts);
+  $('s2_newJobs').textContent = fmtN(newJobs);
+  $('s2_costAppt').textContent = fmt(totalCostAppt);
+  $('s2_platCost').textContent = fmt(totalSystemCost);
+  $('s2_beJobs').textContent = beJobs === Infinity ? 'N/A' : fmtN(beJobs);
+  $('s2_addedRev').textContent = '+' + fmt(addedRev);
+  $('s2_addedProfit').textContent = (addedNetProfit >= 0 ? '+' : '') + fmt(addedNetProfit);
+  $('s2_addedProfit').style.color = addedNetProfit >= 0 ? 'var(--green)' : 'var(--red)';
+  $('s2_before').textContent = fmt(curNetProfit);
+  $('s2_after').textContent = fmt(afterNet);
+  $('s2_after').style.color = afterNet > curNetProfit ? 'var(--green)' : 'var(--red)';
+  $('s2_roiPct').textContent = fmtPct(roiPct);
+  const roiCard = $('s2_roiPct').parentElement;
+  roiCard.className = 'result-card ' + (roiPct >= 0 ? 'green' : 'red');
+  $('s2_totalJobs').textContent = fmtN(totalJobs);
+  $('s2_totalRev').textContent = fmt(totalRev);
 
   // Break-even bar
-  const bePct = beJobs > 0 && beJobs !== Infinity ? Math.min((jobs / beJobs) * 100, 100) : 100;
-  const beMarkerPct = beJobs > 0 && beJobs !== Infinity ? Math.min((beJobs / Math.max(jobs, beJobs) ) * 100, 95) : 5;
+  const bePct = beJobs > 0 && beJobs !== Infinity ? Math.min((newJobs / beJobs) * 100, 100) : 100;
+  const beMarkerPct = beJobs > 0 && beJobs !== Infinity ? Math.min((beJobs / Math.max(newJobs, beJobs)) * 100, 95) : 5;
   const barFill = $('beBarFill');
   barFill.style.width = bePct + '%';
-  barFill.className = 'be-bar-fill ' + (jobs >= beJobs ? 'over' : 'under');
+  barFill.className = 'be-bar-fill ' + (newJobs >= beJobs ? 'over' : 'under');
   $('beMarker').style.left = beMarkerPct + '%';
   const beLabel = $('beLabel');
-  if (jobs >= beJobs) {
-    beLabel.innerHTML = '<span class="num" style="color:var(--green)">' + fmtN(jobs) + ' jobs</span> <span class="vs">vs</span> <span class="num" style="color:var(--gold)">' + (beJobs===Infinity?'N/A':fmtN(beJobs)) + ' needed</span><br><span style="color:var(--green);font-weight:600;">&#10003; Past break-even!</span>';
+  if (newJobs >= beJobs) {
+    beLabel.innerHTML = '<span class="num" style="color:var(--green)">' + fmtN(newJobs) + ' new jobs</span> <span class="vs">vs</span> <span class="num" style="color:var(--gold)">' + (beJobs===Infinity?'N/A':fmtN(beJobs)) + ' needed</span><br><span style="color:var(--green);font-weight:600;">&#10003; Past break-even!</span>';
   } else {
-    beLabel.innerHTML = '<span class="num" style="color:var(--red)">' + fmtN(jobs) + ' jobs</span> <span class="vs">vs</span> <span class="num" style="color:var(--gold)">' + fmtN(beJobs) + ' needed</span><br><span style="color:var(--red);font-weight:600;">&#10007; Below break-even</span>';
+    beLabel.innerHTML = '<span class="num" style="color:var(--red)">' + fmtN(newJobs) + ' new jobs</span> <span class="vs">vs</span> <span class="num" style="color:var(--gold)">' + fmtN(beJobs) + ' needed</span><br><span style="color:var(--red);font-weight:600;">&#10007; Below break-even</span>';
   }
 
-  // Section 2 - 12 Month Projection
-  const startBudget = num('startBudget');
-  const reinvestPct = num('reinvestPct') / 100;
+  // === SECTION 3: 12-Month projection ===
+  const reinvestPctVal = num('reinvestPct') / 100;
   const reinvestFlatVal = num('reinvestFlat');
-
   let cumNet = 0;
-  let adSpend = startBudget;
+  let adSpend = adBudget;
   const rows = [];
   const chartNet = [], chartPlat = [], chartCumul = [];
+  let total12Rev = 0, total12Profit = 0;
 
   for (let m = 1; m <= 12; m++) {
-    const leads = cpl > 0 ? adSpend / cpl : 0;
-    const appts = leads * closeRatio;
-    const jobsClosed = appts * apptClose;
-    const grossRev = jobsClosed * ticket;
-    const netProfit = jobsClosed * np;
-    const platCost = 497 + 150 * appts;
-    const netToCo = netProfit - platCost;
-    cumNet += netToCo;
+    const mLeads = cpl > 0 ? adSpend / cpl : 0;
+    const mAppts = mLeads * closeRatio;
+    const mJobs = mAppts * apptClose;
+    const mRev = mJobs * ticket;
+    const mProfit = mJobs * np;
+    const mPlatCost = 497 + 150 * mAppts + adSpend;
+    const mNetToCo = mProfit - mPlatCost;
+    cumNet += mNetToCo;
+    total12Rev += mRev;
+    total12Profit += mNetToCo;
 
-    rows.push({ m, adSpend, leads, appts, jobsClosed, grossRev, netProfit, platCost, netToCo, cumNet });
-    chartNet.push(netToCo);
-    chartPlat.push(platCost);
+    rows.push({ m, adSpend, leads: mLeads, appts: mAppts, jobs: mJobs, rev: mRev, profit: mProfit, platCost: mPlatCost, netToCo: mNetToCo, cumNet });
+    chartNet.push(mNetToCo);
+    chartPlat.push(mPlatCost);
     chartCumul.push(cumNet);
 
-    // Reinvest for next month
     if (reinvestMode === 'pct') {
-      adSpend = adSpend + Math.max(0, netToCo * reinvestPct);
+      adSpend = adSpend + Math.max(0, mNetToCo * reinvestPctVal);
     } else {
       adSpend = adSpend + reinvestFlatVal;
     }
   }
 
-  // Update table
-  const tbody = $('projBody');
-  tbody.innerHTML = rows.map(r => 
-    '<tr>' +
-    '<td>' + r.m + '</td>' +
-    '<td>' + fmt(r.adSpend) + '</td>' +
-    '<td>' + fmtN(r.leads) + '</td>' +
-    '<td>' + fmtN(r.appts) + '</td>' +
-    '<td>' + fmtN(r.jobsClosed) + '</td>' +
-    '<td>' + fmt(r.grossRev) + '</td>' +
-    '<td>' + fmt(r.netProfit) + '</td>' +
-    '<td>' + fmt(r.platCost) + '</td>' +
-    '<td>' + fmt(r.netToCo) + '</td>' +
-    '<td class="' + (r.cumNet >= 0 ? 'cumulative-positive' : 'cumulative-negative') + '">' + fmt(r.cumNet) + '</td>' +
-    '</tr>'
+  $('projBody').innerHTML = rows.map(r =>
+    '<tr><td>' + r.m + '</td><td>' + fmt(r.adSpend) + '</td><td>' + fmtN(r.leads) + '</td><td>' + fmtN(r.appts) + '</td><td>' + fmtN(r.jobs) + '</td><td>' + fmt(r.rev) + '</td><td>' + fmt(r.profit) + '</td><td>' + fmt(r.platCost) + '</td><td>' + fmt(r.netToCo) + '</td><td class="' + (r.cumNet >= 0 ? 'cumulative-positive' : 'cumulative-negative') + '">' + fmt(r.cumNet) + '</td></tr>'
   ).join('');
 
-  // Update chart
+  $('s3_totalRev').textContent = fmt(total12Rev);
+  $('s3_totalProfit').textContent = fmt(total12Profit);
+  $('s3_totalProfit').style.color = total12Profit >= 0 ? 'var(--green)' : 'var(--red)';
+
   if (projChart) {
     projChart.data.datasets[0].data = chartNet;
     projChart.data.datasets[1].data = chartPlat;
     projChart.data.datasets[2].data = chartCumul;
-    projChart.data.datasets[3].data = Array(12).fill(0); // break-even at 0
+    projChart.data.datasets[3].data = Array(12).fill(0);
     projChart.update();
   }
 }
 
-// --- Init ---
 document.addEventListener('DOMContentLoaded', function() {
   initChart();
   recalc();
-
-  // Bind inputs
-  const ids = ['ticketSize','jobsPerMonth','grossMargin','salesComm','closingRatio','cpl',
-    'costPerApptAds','startBudget','apptCloseRatio','reinvestPct','reinvestFlat'];
-  ids.forEach(function(id) {
+  ['ticketSize','jobsPerMonth','grossMargin','salesComm','closingRatio','apptCloseRatio','cpl','costPerApptAds','startBudget','reinvestPct','reinvestFlat'].forEach(function(id) {
     $(id).addEventListener('input', recalc);
   });
 });
